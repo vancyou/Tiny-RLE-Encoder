@@ -1,3 +1,3 @@
-f=require('fs')
-i=f.readdirSync(d='/input/')[0]
-f.writeFileSync(`/output/${i.slice(0,-2)}out`,f.readFileSync(d+i,'utf8').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+f=require('node:fs')
+i=f.globSync('/input/*')[0]
+f.writeFileSync(i.replace(/in/g,'out'),f.readFileSync(i,'utf8').replace(/^\d+\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
